@@ -341,8 +341,7 @@ html.caso-aberto main {
 
 /* Abertura (Hero.tsx, useAbertura; data-abertura no <html>, posto antes
    da página aparecer em routes/__root.tsx):
-   • "digitando": a saudação é digitada grande (no celular, acima do texto
-     da Hero; do tablet para cima, no meio da tela); o
+   • "digitando": a saudação é digitada grande, no meio da tela; o
      resto da Hero, o menu e a saudação do cabeçalho esperam
      escondidos;
    • "encaixando": a saudação voa para o cabeçalho (1,1 s); o menu
@@ -351,14 +350,16 @@ html.caso-aberto main {
 /* a saudação vem no HTML, mas só aparece durante a abertura. A largura já
    é a da frase inteira (+ o cursor), para a digitação começar no ponto
    certo mesmo centralizada; --n = número de letras (Hero.tsx) */
+/* no celular, no meio exato da tela (na vertical e na horizontal) */
 .hero-saudacao {
   display: none;
-  position: absolute;
-  bottom: 100%;
-  left: 0;
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  z-index: 40;
+  translate: -50% -50%;
   width: calc(var(--n, 16) * 1ch + 0.6em);
-  margin-bottom: clamp(12px, 3dvh, 32px);
-  font-size: clamp(1.5rem, 1rem + 1.6vw, 2.4rem);
+  font-size: clamp(1.75rem, 1rem + 3.4vw, 2rem);
   line-height: 1.2;
   white-space: nowrap;
   color: var(--color-ink);
@@ -383,16 +384,10 @@ html.caso-aberto main {
   animation-timing-function: step-end;
   animation-fill-mode: forwards;
 }
-/* no computador e no tablet, digitada maior e no meio da tela */
+/* no computador e no tablet, digitada maior e um pouco acima do meio */
 @media (min-width: 48rem) {
   .hero-saudacao {
-    position: fixed;
-    inset: auto;
     top: 47%;
-    left: 50%;
-    z-index: 40;
-    margin: 0;
-    translate: -50% -50%;
     font-size: clamp(2rem, 0.75rem + 2.4vw, 3.25rem);
   }
 }

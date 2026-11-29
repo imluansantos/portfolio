@@ -45,7 +45,7 @@ export const Route = createRootRoute({
    recarregar, trocar de idioma ou voltar logo depois não repete. Para ver
    de novo enquanto mexe no site, ponha ?abertura no endereço. Se o JS não
    carregar, em 6 s tudo aparece do mesmo jeito. */
-const AUSENCIA_ABERTURA = 30 * 60 * 1000; // 30 min
+const AUSENCIA_ABERTURA = 60 * 1000; // 1 min
 const SCRIPT_ABERTURA = `(function(){try{var d=document.documentElement,p=location.pathname,k="luan-abertura",agora=Date.now(),ultima=0;try{ultima=+localStorage.getItem(k)||0;localStorage.setItem(k,String(agora));addEventListener("pagehide",function(){try{localStorage.setItem(k,String(Date.now()))}catch(e){}})}catch(e){}if(p!=="/"&&p!=="/en"&&p!=="/en/")return;if(agora-ultima<${AUSENCIA_ABERTURA}&&!/[?&]abertura\\b/.test(location.search))return;if(location.hash||matchMedia("(prefers-reduced-motion: reduce)").matches)return;d.dataset.abertura="digitando";setTimeout(function(){if(d.dataset.abertura==="digitando")d.dataset.abertura="pronta"},6000)}catch(e){}})();`;
 
 const SEM_JS =
