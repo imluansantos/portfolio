@@ -1,0 +1,2 @@
+/* Arquivo antigo, não é mais usado. Pode apagar. */
+export {};
