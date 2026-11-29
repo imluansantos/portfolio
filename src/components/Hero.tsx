@@ -11,8 +11,8 @@ import avatarSm from "@/assets/avatar-sm.webp";
    volta).
 
    Abertura (inspirada no "Henry", do 21st.dev): ao carregar, a saudação
-   ("Olá, sou o Luan.") é digitada grande (no celular, acima do texto; do
-   tablet para cima, no meio da tela), com o cursor piscando. A digitação é
+   ("Olá, sou o Luan.") é digitada grande no meio da tela, com o cursor
+   piscando. A digitação é
    só CSS (os quadros saem de quadrosDigitacao, já no HTML do servidor),
    então começa no primeiro instante, sem esperar o JavaScript. Quando ela
    termina, o JS espera meio segundo e faz a saudação voar e encaixar no
